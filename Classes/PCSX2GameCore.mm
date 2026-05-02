@@ -117,9 +117,12 @@ static NSURL *binCueFix(NSURL *path)
 
 - (BOOL)loadFileAtURL:(NSURL *)url error:(NSError **)error
 {
-#ifdef __aarch64__
+// TODO: re-enable kill switch if a runtime issue surfaces; currently disabled
+// for the arm64-evaluation experiment. Re-evaluate when upstream microVU/iFPU
+// ARM64 ports land.
+#if 0 && defined(__aarch64__)
 	//PCSX2 isn't yet ready for ARM64. Warn our user.
-	
+
 	if (error) {
 		NSBundle *ourBundle = [NSBundle bundleForClass:[self class]];
 		*error = [NSError errorWithDomain: OEGameCoreErrorDomain
@@ -128,7 +131,7 @@ static NSURL *binCueFix(NSURL *path)
 											 NSLocalizedDescriptionKey: NSLocalizedStringWithDefaultValue(@"PCSX2_RELAUNCH_REASON", @"Localizable", ourBundle, @"PCSX2 does not run natively on Apple Silicon.", @"PCSX2 does not run natively on Apple Silicon."),
 											 NSLocalizedRecoverySuggestionErrorKey: NSLocalizedStringWithDefaultValue(@"PCSX2_RELAUNCH_SUGGESTION", @"Localizable", ourBundle, @"Relaunch OpenEmu under Rosetta 2 and try running the game again.", @"Tell the user to relaunch OpenEmu under Rosetta 2.")}];
 	}
-	
+
 	return NO;
 #endif
 	// PCSX2 can't handle cue files... but can read bin files
